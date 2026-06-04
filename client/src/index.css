@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+html, body, #root { height: 100%; }
+body {
+  @apply font-sans text-slate-100 antialiased;
+  background: #06061a;
+  background-image:
+    radial-gradient(80% 60% at 20% 10%, rgba(124,92,255,.25), transparent 60%),
+    radial-gradient(60% 50% at 90% 30%, rgba(34,211,238,.18), transparent 60%),
+    radial-gradient(70% 70% at 50% 100%, rgba(251,191,36,.10), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Glass card */
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015));
+  border: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-radius: 1rem;
+}
+.glass-hover:hover {
+  border-color: rgba(124,92,255,.45);
+  box-shadow: 0 0 30px -10px rgba(124,92,255,.4);
+}
+
+/* Hairline grid background utility */
+.bg-dots {
+  background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Gradient text */
+.text-gradient {
+  background: linear-gradient(120deg, #fff 0%, #c8baff 35%, #22d3ee 70%, #fbbf24 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Buttons */
+.btn { @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium transition-all duration-200 disabled:opacity-50; }
+.btn-primary {
+  background: linear-gradient(135deg, #7c5cff 0%, #5b8cff 100%);
+  @apply text-white shadow-glow hover:scale-[1.02] active:scale-[0.98];
+}
+.btn-ghost { @apply text-slate-200 hover:bg-white/5 border border-white/10; }
+.btn-danger { @apply bg-rose-500/90 text-white hover:bg-rose-500; }
+
+/* Inputs */
+.field {
+  @apply w-full bg-white/5 border border-white/10 rounded-lg px-3.5 py-2.5 text-sm
+         text-slate-100 placeholder-slate-500 outline-none transition;
+}
+.field:focus { @apply border-violet-glow shadow-glow; }
+
+/* Pill / badge */
+.pill { @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(124,92,255,.3); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(124,92,255,.55); }
+
+/* Kanban column */
+.kanban-col {
+  @apply glass p-3 flex flex-col gap-2 min-h-[60vh] w-[300px] shrink-0;
+}
+.kanban-card {
+  @apply glass p-3 cursor-grab active:cursor-grabbing transition;
+  border-left: 3px solid var(--accent, #7c5cff);
+}
+.kanban-card:hover { @apply glass-hover; transform: translateY(-1px); }
+
+/* Status accents */
+[data-status="todo"] { --accent: #94a3b8; }
+[data-status="in_progress"] { --accent: #7c5cff; }
+[data-status="review"] { --accent: #fbbf24; }
+[data-status="completed"] { --accent: #22d3ee; }
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,.04), rgba(255,255,255,.10), rgba(255,255,255,.04));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 8px;
+}
+@keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
