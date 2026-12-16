@@ -1,4 +1,4 @@
-# 🚀 FlowForge — Enterprise Project Management Platform
+# 🚀 FlowForge — Project Management Platform
 
 > A collaborative, real-time project management platform inspired by **Trello, Asana, Jira, and Monday.com**.  
 > Built with the **MERN stack** .
@@ -174,18 +174,6 @@ VITE_SOCKET_URL=http://localhost:5000
 
 ---
 
-## 🚢 Deployment
-
-### Backend → Render
-1. Push repo to GitHub.
-2. New → Web Service → pick `server/`.
-3. Build: `npm install` · Start: `node src/server.js`
-4. Add env vars from `.env.example`.
-
-### Frontend → Vercel
-1. New Project → import repo → root `client/`.
-2. Framework: **Vite** · Output: `dist`.
-3. Set `VITE_API_URL` to your Render URL.
 
 ### Database → MongoDB Atlas
 - Free M0 cluster → Network Access: `0.0.0.0/0` → copy connection string into `MONGO_URI`.
@@ -221,14 +209,6 @@ See `docs/postman_collection.json` — import into Postman to try every endpoint
 
 ## 📸 Screens (build & capture)
 - Landing · Login/Register · Dashboard · Kanban Board · Task Drawer · Calendar · Analytics · Admin
-
----
-
-
-## 📝 LinkedIn / Resume Blurb
-
-> **FlowForge — Real-time Project Management Platform (MERN, Socket.io)**  
-> Built a production-grade collaboration tool with JWT + refresh-token auth, role-based access, drag-and-drop Kanban boards, threaded comments with @mentions, real-time notifications via Socket.io, and analytics dashboards. Hardened with Helmet, rate limiting, mongo-sanitize, and XSS protection. Deployed on Vercel + Render with MongoDB Atlas.
 
 ---
 
