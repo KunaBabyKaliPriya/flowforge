@@ -1,7 +1,7 @@
 # 🚀 FlowForge — Enterprise Project Management Platform
 
 > A collaborative, real-time project management platform inspired by **Trello, Asana, Jira, and Monday.com**.  
-> Built with the **MERN stack** for the **CodeAlpha Full Stack Development Internship**.
+> Built with the **MERN stack** .
 
 ![Stack](https://img.shields.io/badge/Stack-MERN-00d8ff?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-purple?style=for-the-badge)
@@ -11,7 +11,7 @@
 
 ## ✨ Features
 
-### Core (Internship Requirements)
+### Core Requirements
 - ✅ Group projects & team workspaces
 - ✅ Task creation, assignment & reassignment
 - ✅ Threaded comments with @mentions
@@ -224,15 +224,6 @@ See `docs/postman_collection.json` — import into Postman to try every endpoint
 
 ---
 
-## 🧠 Interview Prep
-
-**Q. Why refresh tokens?** Short-lived access tokens limit blast radius if stolen; refresh tokens rotate via httpOnly cookies.  
-**Q. How is realtime done?** Socket.io rooms keyed by `project:<id>` and `user:<id>`; controllers emit after DB writes.  
-**Q. RBAC strategy?** `role` on user + per-project `members[].role`; middleware `authorize(...roles)` + `projectAccess()` guards.  
-**Q. How do you prevent N+1?** Mongoose `.populate()` with `select`, plus aggregation pipelines for analytics.  
-**Q. Optimistic UI?** Redux Toolkit `createAsyncThunk` with optimistic reducers; socket events reconcile.
-
----
 
 ## 📝 LinkedIn / Resume Blurb
 
@@ -242,4 +233,4 @@ See `docs/postman_collection.json` — import into Postman to try every endpoint
 ---
 
 ## 📄 License
-MIT © 2026 — Built for the CodeAlpha Internship.
+MIT © 2026 
