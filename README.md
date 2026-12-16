@@ -189,7 +189,6 @@ VITE_SOCKET_URL=http://localhost:5000
 - Dark-first; light mode via `class="dark"` toggle.
 
 ---
-
 ## 🧪 Scripts
 
 | Location | Script           | Purpose                  |
