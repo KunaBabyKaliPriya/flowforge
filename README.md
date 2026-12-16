@@ -1,7 +1,7 @@
 # 🚀 FlowForge — Project Management Platform
 
 > A collaborative, real-time project management platform inspired by **Trello, Asana, Jira, and Monday.com**.  
-> Built with the **MERN stack** .
+> Built with the **MERN stack**.
 
 ![Stack](https://img.shields.io/badge/Stack-MERN-00d8ff?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-purple?style=for-the-badge)
@@ -39,7 +39,7 @@
 └──────────────┘               └──────────────┘
 ```
 
-### Backend (MVC + Service/Repository)
+### Backend (MVC)
 ```
 server/
 ├── src/
@@ -48,10 +48,10 @@ server/
 │   ├── middleware/    # auth, error, rateLimit
 │   ├── models/        # Mongoose schemas
 │   ├── routes/        # Express routers
-│   ├── validators/    # Joi/Zod schemas
+│   ├── validators/    # auth validation schemas
 │   ├── services/      # business logic
 │   ├── socket/        # Socket.io handlers
-│   ├── utils/         # jwt, mailer, helpers
+│   ├── utils/         # ApiError, jwt, seed
 │   └── constants/
 ├── app.js
 └── server.js
@@ -122,7 +122,6 @@ client/
 git clone <your-repo-url> flowforge
 cd flowforge
 ```
-
 ### 2. Backend
 ```bash
 cd server
@@ -161,9 +160,6 @@ JWT_ACCESS_SECRET=replace-me
 JWT_REFRESH_SECRET=replace-me-too
 JWT_ACCESS_EXPIRES=15m
 JWT_REFRESH_EXPIRES=7d
-SMTP_HOST=
-SMTP_USER=
-SMTP_PASS=
 ```
 
 ### `client/.env`
@@ -171,15 +167,6 @@ SMTP_PASS=
 VITE_API_URL=http://localhost:5000
 VITE_SOCKET_URL=http://localhost:5000
 ```
-
----
-
-
-### Database → MongoDB Atlas
-- Free M0 cluster → Network Access: `0.0.0.0/0` → copy connection string into `MONGO_URI`.
-
----
-
 ## 🎨 Design System
 
 - **Palette:** Aurora — deep indigo (`#0b0b1f`) with electric violet (`#7c5cff`) and aqua (`#22d3ee`) accents.
@@ -198,16 +185,6 @@ VITE_SOCKET_URL=http://localhost:5000
 | server   | `npm start`      | Production               |
 | client   | `npm run dev`    | Vite dev server          |
 | client   | `npm run build`  | Production bundle        |
-
----
-
-## 🗂️ Postman Collection
-See `docs/postman_collection.json` — import into Postman to try every endpoint.
-
----
-
-## 📸 Screens (build & capture)
-- Landing · Login/Register · Dashboard · Kanban Board · Task Drawer · Calendar · Analytics · Admin
 
 ---
 
