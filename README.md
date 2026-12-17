@@ -49,7 +49,6 @@ server/
 │   ├── models/        # Mongoose schemas
 │   ├── routes/        # Express routers
 │   ├── validators/    # auth validation schemas
-│   ├── services/      # business logic
 │   ├── socket/        # Socket.io handlers
 │   ├── utils/         # ApiError, jwt, seed
 │   └── constants/
@@ -91,8 +90,6 @@ client/
 | POST   | `/api/auth/login`              | Login (returns tokens)       |
 | POST   | `/api/auth/refresh`            | Refresh access token         |
 | POST   | `/api/auth/logout`             | Logout                       |
-| POST   | `/api/auth/forgot-password`    | Send reset email             |
-| POST   | `/api/auth/reset-password`     | Reset password               |
 | GET    | `/api/projects`                | List my projects             |
 | POST   | `/api/projects`                | Create project               |
 | GET    | `/api/projects/:id`            | Project details              |
@@ -167,6 +164,7 @@ JWT_REFRESH_EXPIRES=7d
 VITE_API_URL=http://localhost:5000
 VITE_SOCKET_URL=http://localhost:5000
 ```
+---
 ## 🎨 Design System
 
 - **Palette:** Aurora — deep indigo (`#0b0b1f`) with electric violet (`#7c5cff`) and aqua (`#22d3ee`) accents.
